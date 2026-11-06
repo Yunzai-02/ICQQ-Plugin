@@ -69,3 +69,27 @@ pnpm add icqq@npm:@icqqjs/icqq
 - `reconnect.max_interval`：重连等待上限秒数，默认 `300`
 - `reconnect.max_attempts`：主动重连次数上限，`0` 为不限，默认 `0`
 - `reconnect.notify_interval`：批量状态通知合并窗口秒数，`0` 为不合并，默认 `10`
+
+### 全局自定义协议
+
+编辑插件目录的 `data/device.json`（即 `plugins/ICQQ-Plugin/data/device.json`），填写 JSON 数组，每项为一个协议版本。重启后统一应用于所有安卓手机（1）和平板（2）账号，无需逐个修改账号。平板自动使用 `apad_subid`，其他设备类型保持原有协议。删除该文件或设为 `[]` 可关闭覆盖。
+
+```json
+[
+  {
+    "name": "A9.3.60.e79a986c",
+    "version": "9.3.60.41075",
+    "ver": "9.3.60",
+    "subid": 537389183,
+    "apad_subid": 537389222,
+    "qua": "V1_AND_SQ_9.3.60_16070_YYB_D",
+    "channel": "GuanWang",
+    "sdkver": "6.0.0.2591",
+    "buildtime": 1784552169,
+    "ssover": 22,
+    "fekit_ver": "8.609.1086"
+  }
+]
+```
+
+插件在客户端初始化前 hook 协议列表，公共字段继承 ICQQ 内置协议。数组条目的 `ver` 或 `version` 与内置版本相同时覆盖该版本，否则新增版本；其他内置版本仍可选择。账号指定版本号时从合并后的列表匹配，未指定或未匹配时使用自定义数组第一项。添加版本时继续向数组追加对象；将希望默认使用的版本放在第一项。签名服务需支持配置的版本。
