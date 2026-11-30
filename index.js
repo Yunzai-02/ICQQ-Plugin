@@ -89,7 +89,7 @@ export class ICQQAdapter extends plugin {
 		this.reply('签名已设置，重启后生效', true)
 	}
 
-	/** 从签名地址获取全量白名单并完整替换所有已连接账号 */
+	/** 从签名地址获取全量白名单并更新已连接账号 */
 	async Whitelist() {
 		if (!adapter.clients.size) return this.reply('当前没有已连接的 ICQQ 账号', true)
 
@@ -103,7 +103,7 @@ export class ICQQAdapter extends plugin {
 					cache.set(addr, cache.get(addr) ?? fetchFullCmdWhitelist(addr))
 					const list = await cache.get(addr)
 					bot.signCmd = list
-					return `[${id}] 白名单已完整替换：${list.length} 条`
+					return `[${id}] 已更新命令白名单，共 ${list.length} 条`
 				} catch (err) {
 					Bot.makeLog('error', ['更新白名单失败', err], id)
 					return `[${id}] 更新失败：${err.message}`

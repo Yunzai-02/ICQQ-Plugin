@@ -57,7 +57,7 @@ pnpm add icqq@npm:@icqqjs/icqq
 - #QQ账号
 - #QQ设置 + `QQ号:密码(留空扫码):登录设备:版本号:独立签名地址`
 - #QQ签名 + `签名服务器地址`
-- #QQ白名单（别名：`#QQ更新白名单`、`#QQ刷新白名单`）：从各账号当前签名地址获取不带 `ver` 的全量默认白名单，并完整替换运行中的 `signCmd`
+- #QQ白名单（别名：`#QQ更新白名单`、`#QQ刷新白名单`）：从各账号当前签名地址获取不带 `ver` 的全量默认白名单并更新 `signCmd`
 
 ## 配置项
 
@@ -76,19 +76,19 @@ pnpm add icqq@npm:@icqqjs/icqq
 
 ```json
 [
-  {
-    "name": "A9.3.60.e79a986c",
-    "version": "9.3.60.41075",
-    "ver": "9.3.60",
-    "subid": 537389183,
-    "apad_subid": 537389222,
-    "qua": "V1_AND_SQ_9.3.60_16070_YYB_D",
-    "channel": "GuanWang",
-    "sdkver": "6.0.0.2591",
-    "buildtime": 1784552169,
-    "ssover": 22,
-    "fekit_ver": "8.609.1086"
-  }
+	{
+		"name": "A9.3.60.e79a986c",
+		"version": "9.3.60.41075",
+		"ver": "9.3.60",
+		"subid": 537389183,
+		"apad_subid": 537389222,
+		"qua": "V1_AND_SQ_9.3.60_16070_YYB_D",
+		"channel": "GuanWang",
+		"sdkver": "6.0.0.2591",
+		"buildtime": 1784552169,
+		"ssover": 22,
+		"fekit_ver": "8.609.1086"
+	}
 ]
 ```
 
