@@ -59,6 +59,16 @@ pnpm add icqq@npm:@icqqjs/icqq
 - #QQ签名 + `签名服务器地址`
 - #QQ白名单（别名：`#QQ更新白名单`、`#QQ刷新白名单`）：从各账号当前签名地址获取不带 `ver` 的全量默认白名单并更新 `signCmd`
 
+### qsign-device 签名服务
+
+全局签名地址和账号的独立签名地址默认使用 `qsign-device` HTTP 接口。例如全局设置：
+
+```
+#QQ签名 https://sign.example.com/?key=YOUR_KEY
+```
+
+签名服务使用 ICQQ 原有接口时，在地址上加 `sign_type=icqq`。对使用该地址的账号重新登录即可生效。使用 QQ 9.3.60 时，账号版本号填 `9.3.60`。
+
 ## 配置项
 
 配置文件：`config/ICQQ.yaml`
